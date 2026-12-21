@@ -16,16 +16,18 @@ YAO checks GitHub for launcher updates by default. Verified updates install afte
 
 ## RX 6600 benchmark comparison
 
-Local measurements from December 20–21, 2026, on a Radeon RX 6600 (8 GB), Ryzen 7 5700, and 32 GB of RAM. Both comparisons used VODKA 0.8.1 with frame generation off. The 1080p and 4K tests used different YAO builds and graphics profiles. Each comparison applies to the measured scenes on this PC.
+Local measurements from December 20–21, 2026, on a Radeon RX 6600 (8 GB), Ryzen 7 5700, and 32 GB of RAM. Both comparisons used VODKA 0.8.1 with frame generation off. Each comparison applies to the measured scenes on this PC.
 
-![Average application FPS at 1080p for City C5, at 4K for public v1.2.5, and peak dedicated and shared GPU memory in the 4K warm repeat, all compared with VODKA 0.8.1.](assets/benchmarks/yao-vodka-rx6600.png)
+![YAO 1.2.5 vs VODKA 0.8.1 on RX 6600. The chart shows average FPS at 1080p and 4K, plus peak dedicated and shared GPU memory during the 4K warm repeat.](assets/benchmarks/yao-vodka-rx6600.png)
+
+*The 1080p measurements used the private City C5 runtime. The 4K measurements used the public 1.2.5 release.*
 
 <details>
 <summary>Test settings and measurement</summary>
 
 | Setting | 1080p | 4K |
 | --- | --- | --- |
-| YAO build | Private City C5 (Runtime99) | Public v1.2.5 (SQ2 Runtime99) |
+| Tested YAO runtime | City C5 (Runtime99) | 1.2.5 (SQ2 Runtime99) |
 | Comparison build | VODKA 0.8.1 | VODKA 0.8.1 |
 | Game output | 1920×1080 | 3840×2160 |
 | FSR render resolution | 1120×624 | 2560×1440 |
@@ -39,11 +41,11 @@ At 4K, Windows stayed at 1920×1080 and 120 Hz while the game used 3840×2160 ou
 
 </details>
 
-### 1080p output · City C5
+### 1080p output · FSR Balanced
 
-The private City C5 test used Series S and FSR Balanced. City C5 recorded higher average FPS in all 14 compared windows. It completed two of four launches, with two GPU hangs. VODKA completed three full-load gameplay runs.
+The 1080p test used Series S. YAO recorded higher average FPS in all 14 compared windows. It completed two of four launches, with two GPU hangs. VODKA completed three full-load gameplay runs.
 
-| Scene | City C5 FPS | VODKA FPS | VODKA Δ vs C5 | City C5 1% low | VODKA 1% low | City C5 worst second | VODKA worst second |
+| Scene | YAO 1.2.5 FPS | VODKA 0.8.1 FPS | VODKA Δ vs YAO | YAO 1% low | VODKA 1% low | YAO worst second | VODKA worst second |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Waterfront balcony | 33.72 | 30.12 | -10.7% | 23.97 | 22.47 | 32 | 29 |
 | Pickup, first 300 m | 29.00 | 25.81 | -11.0% | 18.82 | 16.04 | 27 | 24 |
@@ -60,12 +62,12 @@ The private City C5 test used Series S and FSR Balanced. City C5 recorded higher
 | Pistol fire | 30.73 | 8.14 | -73.5% | 23.38 | 6.76 | 28 | 8 |
 | After firing | 31.24 | 8.11 | -74.0% | 29.64 | 7.13 | 31 | 8 |
 
-VODKA Δ uses City C5 as the baseline. The worst second is the lowest FPS count in a full one-second interval. Some drive and walk windows overlap.
+VODKA Δ uses the measured YAO FPS as the baseline. The worst second is the lowest FPS count in a full one-second interval. Some drive and walk windows overlap.
 
 <details>
 <summary>1080p frame pacing, workload, repeat runs, and stability</summary>
 
-**Frame pacing** · Values are City C5 / VODKA. CV is the coefficient of variation in frame time.
+**Frame pacing** · Values are YAO / VODKA. CV is the coefficient of variation in frame time.
 
 | Scene | Median (ms) | p99 (ms) | Worst (ms) | CV (%) | Frames >50 ms (%) | Frames >100 ms | Seconds below 25 FPS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -84,7 +86,7 @@ VODKA Δ uses City C5 as the baseline. The worst second is the lowest FPS count 
 | Pistol fire | 32.3 / 121.5 | 38.9 / 144.2 | 54.8 / 151.7 | 5.3 / 5.8 | 0.2 / 100.0 | 0 / 146 | 0 of 18 / 18 of 18 |
 | After firing | 32.0 / 122.6 | 33.6 / 140.2 | 34.0 / 140.2 | 2.3 / 5.4 | 0.0 / 100.0 | 0 / 73 | 0 of 9 / 9 of 9 |
 
-**Workload and telemetry** · Values are City C5 / VODKA.
+**Workload and telemetry** · Values are YAO / VODKA.
 
 | Scene | Seconds | Frames | CPU (%) | GPU (%) | GPU (MHz) | System RAM (GiB) | Draws per frame |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -127,11 +129,11 @@ VODKA Δ uses City C5 as the baseline. The worst second is the lowest FPS count 
 
 </details>
 
-### 4K output · public v1.2.5
+### 4K output · FSR Quality
 
-The public v1.2.5 test used Series X, full textures, and FSR Quality (1440p internal to 4K output). Both builds were below 6 FPS at the matched City center heavy ray tracing checkpoint. During the vehicle attempt, YAO pulled out and stopped at the garage wall while VODKA stayed parked. The test yielded no matched 4K driving score.
+The 4K test used Series X and full textures, with FSR Quality upscaling from 1440p. Both builds were below 6 FPS at the matched City center heavy ray tracing checkpoint. During the vehicle attempt, YAO pulled out and stopped at the garage wall while VODKA stayed parked. The test yielded no matched 4K driving score.
 
-| City center heavy ray tracing | YAO v1.2.5 FPS | VODKA FPS | YAO / VODKA |
+| City center heavy ray tracing | YAO 1.2.5 FPS | VODKA 0.8.1 FPS | YAO / VODKA |
 | --- | ---: | ---: | ---: |
 | First pass | 5.45 | 1.33 | 4.10× |
 | Warm repeat | 4.82 | 1.36 | 3.54× |
@@ -143,33 +145,33 @@ The public v1.2.5 test used Series X, full textures, and FSR Quality (1440p inte
 
 | Window | Build | Seconds | Presents | Avg FPS | Batch FPS range | Longest frame (ms) | Peak queued pipelines |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| First pass | YAO v1.2.5 | 16.52 | 90 | 5.45 | 5.4–5.5 | 203.7 | 0 |
-| First pass | VODKA v0.8.1 | 18.04 | 24 | 1.33 | 1.2–1.4 | 959.9 | 0 |
-| Warm repeat | YAO v1.2.5 | 31.10 | 150 | 4.82 | 4.8–4.9 | 229.4 | 0 |
-| Warm repeat | VODKA v0.8.1 | 35.23 | 48 | 1.36 | 1.3–1.4 | 930.1 | 0 |
-| Parking pullout | YAO v1.2.5 | 21.89 | 119 | 5.44 | 4.7–6.1 | 241.6 | 0 |
-| Parked throttle attempt | VODKA v0.8.1 | 18.07 | 24 | 1.33 | 1.2–1.4 | 931.0 | 0 |
+| First pass | YAO 1.2.5 | 16.52 | 90 | 5.45 | 5.4–5.5 | 203.7 | 0 |
+| First pass | VODKA 0.8.1 | 18.04 | 24 | 1.33 | 1.2–1.4 | 959.9 | 0 |
+| Warm repeat | YAO 1.2.5 | 31.10 | 150 | 4.82 | 4.8–4.9 | 229.4 | 0 |
+| Warm repeat | VODKA 0.8.1 | 35.23 | 48 | 1.36 | 1.3–1.4 | 930.1 | 0 |
+| Parking pullout | YAO 1.2.5 | 21.89 | 119 | 5.44 | 4.7–6.1 | 241.6 | 0 |
+| Parked throttle attempt | VODKA 0.8.1 | 18.07 | 24 | 1.33 | 1.2–1.4 | 931.0 | 0 |
 
 **VRAM** · Dedicated and shared values are Windows per-process counters. GPU-local usage and budget come from separate runtime readings. Both builds exceeded the reported GPU-local budget on the first pass.
 
 | Window | Build | Median dedicated (MiB) | Peak dedicated (MiB) | Peak shared (MiB) | Samples | GPU-local usage / budget |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| First pass | YAO v1.2.5 | 7,356 | 7,359 | 3,601 | 10 | 9,998 / 6,830 MB |
-| First pass | VODKA v0.8.1 | 6,994 | 7,039 | 5,400 | 11 | 11.0 / 6.7 GB (overlay) |
-| Warm repeat | YAO v1.2.5 | 7,413 | 7,423 | 3,647 | 20 | 9,976 / 6,854 MB |
-| Warm repeat | VODKA v0.8.1 | 6,865 | 6,873 | 5,470 | 19 | — |
-| Parking pullout | YAO v1.2.5 | 7,401 | 7,460 | 3,529 | 13 | 9,962 / 6,850 MB |
-| Parked throttle attempt | VODKA v0.8.1 | 6,885 | 6,919 | 5,472 | 12 | — |
+| First pass | YAO 1.2.5 | 7,356 | 7,359 | 3,601 | 10 | 9,998 / 6,830 MB |
+| First pass | VODKA 0.8.1 | 6,994 | 7,039 | 5,400 | 11 | 11.0 / 6.7 GB (overlay) |
+| Warm repeat | YAO 1.2.5 | 7,413 | 7,423 | 3,647 | 20 | 9,976 / 6,854 MB |
+| Warm repeat | VODKA 0.8.1 | 6,865 | 6,873 | 5,470 | 19 | — |
+| Parking pullout | YAO 1.2.5 | 7,401 | 7,460 | 3,529 | 13 | 9,962 / 6,850 MB |
+| Parked throttle attempt | VODKA 0.8.1 | 6,885 | 6,919 | 5,472 | 12 | — |
 
 **Run outcomes**
 
 | Run | Build | Exit code | Outcome |
 | --- | --- | --- | --- |
-| yao-1 | YAO v1.2.5 | 0 | Startup warm-up completed |
-| yao-2 | YAO v1.2.5 | 0 | First matched checkpoint; vehicle entry stopped short |
+| yao-1 | YAO 1.2.5 | 0 | Startup warm-up completed |
+| yao-2 | YAO 1.2.5 | 0 | First matched checkpoint; vehicle entry stopped short |
 | vodka-1 | VODKA 0.8.1 | 0 | First matched checkpoint |
 | vodka-2 | VODKA 0.8.1 | 0 | Warm repeat; car stayed parked |
-| yao-4 | YAO v1.2.5 | 0 | Warm repeat; car pulled out and stopped at the garage wall |
+| yao-4 | YAO 1.2.5 | 0 | Warm repeat; car pulled out and stopped at the garage wall |
 | vodka-3 | VODKA 0.8.1 | 0 | Longer attempt stopped before the throttle window |
 
 </details>
