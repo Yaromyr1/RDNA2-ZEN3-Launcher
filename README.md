@@ -4,6 +4,32 @@ MAIN GOAL OF THIS BUILD : Best possible performance and quality on RDNA2,  ZEN3 
 
 YAO is a Windows launcher for Grand Theft Auto VI with guided setup, Radeon graphics profiles, bundled runtimes, and automatic launcher updates. The larp build was used for development.
 
+## Runtimes in YAO 1.2.5
+
+The launcher selects the runtime based on your GPU, Runtime setting, and frame mode.
+
+### YAO Universal · Runtime80
+
+The compatibility option. Universal uses a general x86-64 build and automatically sets GPU memory and texture streaming budgets. It supports the optional YAO in-game menu and phone features. Choose Universal if the RX 6600-specific tuning causes problems.
+
+### YAO RX 6600 Optimized · SQ2 Runtime99
+
+The experimental RX 6600 path for playing with frame generation off. Depending on your settings, it can place textures earlier, adjust the reusable texture cache as VRAM fills, and reuse CPU-side buffer lookups to reduce repeated searches. Eligible profiles also offer Direct or Hybrid CPU scheduling.
+
+### Guard5 · Runtime99
+
+The launcher uses Guard5 for **2× Frame Generation**, **Adaptive Frame Generation**, and **Frame Rate Squeezer** on the non-Polaris path.
+
+Squeezer can reduce selected effects and lower distant texture detail first to help reach your FPS target. **Real Frames Only** keeps those adjustments active with frame generation off. Optional Adaptive assistance can add generated frames when needed.
+
+### YAO Polaris · Experimental RX 500 runtime
+
+A separate runtime for Radeon RX 500 cards such as the RX 570 and RX 580. It includes its own GPU memory and streaming budgets, shader and pipeline preparation, render-scale and FSR presets, and optional same-card 2× frame generation. Playable performance remains unverified across the RX 500 series.
+
+### Benchmark scope
+
+The [RX 6600 comparison](#rx-6600-benchmark-comparison) used public SQ2 Runtime99 at 4K and the private City C5 runtime at 1080p. Both were compared with VODKA 0.8.1 in specific scenes. City C5 is outside the public 1.2.5 installer.
+
 ## Set up YAO
 
 1. On the [GitHub Releases page](https://github.com/Yaromyr1/RDNA2-ZEN3-Launcher/releases), download and run **YAO-ZEN3-RDNA2-Full-Setup-1.2.5.exe**. Full Setup includes the runtimes and graphics libraries. The launcher updater uses **YAO-1.2.5.zip**.
