@@ -1027,3 +1027,5 @@ Use the launcher to see estimates for 936p and ultrawide resolutions.
 ## Credits
 
 Third-party notices and licenses are supplied with the bundled runtimes and helpers.
+
+**OpenAI Codex** — assisted with launcher development, release validation, and benchmark documentation.
