@@ -14,6 +14,166 @@ YAO is a Windows launcher for Grand Theft Auto VI with guided setup, Radeon grap
 
 YAO checks GitHub for launcher updates by default. Verified updates install after you close the game and launcher. RX 500 support is experimental. The optional in-game phone browser uses an installed copy of Firefox.
 
+## RX 6600 benchmark comparison
+
+Local measurements from December 20–21, 2026, on a Radeon RX 6600 (8 GB), Ryzen 7 5700, and 32 GB of RAM. Both comparisons used VODKA 0.8.1 with frame generation off. The 1080p and 4K tests used different YAO builds and graphics profiles. Each comparison applies to the measured scenes on this PC.
+
+![Average application FPS at 1080p for City C5, at 4K for public v1.2.5, and peak dedicated and shared GPU memory in the 4K warm repeat, all compared with VODKA 0.8.1.](assets/benchmarks/yao-vodka-rx6600.png)
+
+<details>
+<summary>Test settings and measurement</summary>
+
+| Setting | 1080p | 4K |
+| --- | --- | --- |
+| YAO build | Private City C5 (Runtime99) | Public v1.2.5 (SQ2 Runtime99) |
+| Comparison build | VODKA 0.8.1 | VODKA 0.8.1 |
+| Game output | 1920×1080 | 3840×2160 |
+| FSR render resolution | 1120×624 | 2560×1440 |
+| Upscaling | FSR 4.1.2 Balanced | FSR 4.1.2 Quality |
+| Graphics profile | Series S | Series X |
+| Texture detail | One level down | Full |
+| Frame generation | Off | Off |
+| FPS measurement | Application present callbacks | Runtime application present batches |
+
+At 4K, Windows stayed at 1920×1080 and 120 Hz while the game used 3840×2160 output. Both builds loaded a copy of the same city save and cleared the startup pipeline queue before scoring. FPS measures application presents.
+
+</details>
+
+### 1080p output · City C5
+
+The private City C5 test used Series S and FSR Balanced. City C5 recorded higher average FPS in all 14 compared windows. It completed two of four launches, with two GPU hangs. VODKA completed three full-load gameplay runs.
+
+| Scene | City C5 FPS | VODKA FPS | VODKA Δ vs C5 | City C5 1% low | VODKA 1% low | City C5 worst second | VODKA worst second |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Waterfront balcony | 33.72 | 30.12 | -10.7% | 23.97 | 22.47 | 32 | 29 |
+| Pickup, first 300 m | 29.00 | 25.81 | -11.0% | 18.82 | 16.04 | 27 | 24 |
+| Pickup, 60–300 m | 29.06 | 25.65 | -11.7% | 18.60 | 15.20 | 27 | 24 |
+| City center heavy ray tracing | 26.55 | 12.54 | -52.8% | 16.86 | 10.67 | 25 | 12 |
+| Gate and crossing | 23.38 | 12.92 | -44.7% | 20.43 | 10.95 | 22 | 12 |
+| Walking along sidewalk | 23.93 | 13.55 | -43.4% | 20.35 | 10.45 | 22 | 13 |
+| City walk, five legs | 23.65 | 13.24 | -44.0% | 20.34 | 10.64 | 22 | 12 |
+| Sidewalk, stationary | 26.61 | 15.49 | -41.8% | 23.70 | 13.10 | 25 | 15 |
+| City camera sweep | 23.73 | 9.07 | -61.8% | 18.50 | 4.61 | 21 | 6 |
+| Port Gellhorn lot | 29.52 | 8.02 | -72.8% | 25.77 | 7.11 | 28 | 8 |
+| Port camera sweep | 29.12 | 8.42 | -71.1% | 23.50 | 7.27 | 28 | 7 |
+| Pistol aim | 30.04 | 8.08 | -73.1% | 15.21 | 6.75 | 25 | 8 |
+| Pistol fire | 30.73 | 8.14 | -73.5% | 23.38 | 6.76 | 28 | 8 |
+| After firing | 31.24 | 8.11 | -74.0% | 29.64 | 7.13 | 31 | 8 |
+
+VODKA Δ uses City C5 as the baseline. The worst second is the lowest FPS count in a full one-second interval. Some drive and walk windows overlap.
+
+<details>
+<summary>1080p frame pacing, workload, repeat runs, and stability</summary>
+
+**Frame pacing** · Values are City C5 / VODKA. CV is the coefficient of variation in frame time.
+
+| Scene | Median (ms) | p99 (ms) | Worst (ms) | CV (%) | Frames >50 ms (%) | Frames >100 ms | Seconds below 25 FPS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Waterfront balcony | 29.6 / 31.0 | 34.0 / 44.2 | 56.3 / 45.1 | 6.2 / 17.2 | 0.2 / 0.0 | 0 / 0 | 0 of 16 / 0 of 16 |
+| Pickup, first 300 m | 34.6 / 38.0 | 45.3 / 56.0 | 66.1 / 71.1 | 11.2 / 21.7 | 0.5 / 7.3 | 0 / 0 | 0 of 35 / 3 of 32 |
+| Pickup, 60–300 m | 34.7 / 38.5 | 47.3 / 63.2 | 66.1 / 71.1 | 11.9 / 22.7 | 0.5 / 9.1 | 0 / 0 | 0 of 19 / 3 of 19 |
+| City center heavy ray tracing | 36.8 / 79.1 | 42.3 / 92.2 | 85.3 / 95.3 | 10.2 / 8.1 | 0.6 / 100.0 | 0 / 0 | 0 of 12 / 12 of 12 |
+| Gate and crossing | 42.6 / 77.9 | 47.9 / 91.2 | 49.8 / 91.5 | 3.5 / 9.2 | 0.0 / 100.0 | 0 / 0 | 18 of 18 / 19 of 19 |
+| Walking along sidewalk | 42.2 / 74.4 | 48.7 / 92.6 | 49.8 / 97.8 | 6.6 / 12.0 | 0.0 / 100.0 | 0 / 0 | 11 of 18 / 20 of 20 |
+| City walk, five legs | 42.5 / 76.2 | 48.7 / 91.9 | 49.8 / 97.8 | 5.4 / 10.9 | 0.0 / 100.0 | 0 / 0 | 29 of 36 / 39 of 39 |
+| Sidewalk, stationary | 37.7 / 65.1 | 41.7 / 73.1 | 42.8 / 81.0 | 4.3 / 8.5 | 0.0 / 100.0 | 0 / 0 | 0 of 14 / 14 of 14 |
+| City camera sweep | 43.6 / 123.7 | 53.3 / 163.6 | 55.1 / 270.0 | 14.5 / 33.3 | 5.3 / 98.6 | 0 / 85 | 10 of 16 / 16 of 16 |
+| Port Gellhorn lot | 33.6 / 124.3 | 38.0 / 139.7 | 40.1 / 141.7 | 3.6 / 5.3 | 0.0 / 100.0 | 0 / 120 | 0 of 15 / 15 of 15 |
+| Port camera sweep | 34.1 / 119.1 | 40.0 / 137.4 | 47.7 / 137.7 | 7.1 / 6.8 | 0.0 / 100.0 | 0 / 134 | 0 of 16 / 16 of 16 |
+| Pistol aim | 32.4 / 122.5 | 44.4 / 148.2 | 118.6 / 148.2 | 15.2 / 5.7 | 0.6 / 100.0 | 1 / 98 | 0 of 12 / 12 of 12 |
+| Pistol fire | 32.3 / 121.5 | 38.9 / 144.2 | 54.8 / 151.7 | 5.3 / 5.8 | 0.2 / 100.0 | 0 / 146 | 0 of 18 / 18 of 18 |
+| After firing | 32.0 / 122.6 | 33.6 / 140.2 | 34.0 / 140.2 | 2.3 / 5.4 | 0.0 / 100.0 | 0 / 73 | 0 of 9 / 9 of 9 |
+
+**Workload and telemetry** · Values are City C5 / VODKA.
+
+| Scene | Seconds | Frames | CPU (%) | GPU (%) | GPU (MHz) | System RAM (GiB) | Draws per frame |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Waterfront balcony | 16.0 / 16.0 | 539 / 482 | 68.4 / 58.8 | 98 / 98 | 2787 / 2783 | 10.8 / 14.1 | 5355 / 5364 |
+| Pickup, first 300 m | 35.3 / 32.5 | 1025 / 838 | 73.7 / 65.1 | 99 / 98 | 2780 / 2788 | 10.9 / 14.3 | 7899 / 7848 |
+| Pickup, 60–300 m | 19.7 / 19.4 | 572 / 497 | 74.7 / 65.8 | 98 / 98 | 2780 / 2787 | 10.9 / 14.4 | 6784 / 7668 |
+| City center heavy ray tracing | 12.0 / 12.0 | 318 / 151 | 70.4 / 39.0 | 98 / 99 | 2788 / 2801 | 11.3 / 13.1 | 7331 / 7363 |
+| Gate and crossing | 18.0 / 20.3 | 421 / 263 | 59.5 / 38.5 | 99 / 99 | 2794 / 2803 | 11.7 / 13.2 | 6460 / 6181 |
+| Walking along sidewalk | 18.0 / 21.0 | 432 / 286 | 58.8 / 41.3 | 99 / 99 | 2792 / 2802 | 11.6 / 13.2 | 7296 / 7412 |
+| City walk, five legs | 36.0 / 41.3 | 853 / 549 | 59.1 / 39.9 | 99 / 99 | 2792 / 2803 | 11.7 / 13.2 | 6772 / 6506 |
+| Sidewalk, stationary | 14.0 / 14.0 | 373 / 217 | 58.9 / 40.4 | 99 / 99 | 2792 / 2799 | 11.6 / 13.1 | 5630 / 5856 |
+| City camera sweep | 16.0 / 16.0 | 380 / 145 | 63.5 / 31.7 | 98 / 99 | 2789 / 2803 | 11.7 / 13.4 | 6362 / 8575 |
+| Port Gellhorn lot | 15.0 / 15.0 | 443 / 120 | 55.5 / 22.8 | 99 / 99 | 2790 / 2805 | 10.8 / 11.3 | 5953 / 5876 |
+| Port camera sweep | 16.0 / 16.0 | 466 / 134 | 59.9 / 25.1 | 99 / 99 | 2788 / 2808 | 10.7 / 11.4 | 5414 / 4979 |
+| Pistol aim | 12.0 / 12.0 | 361 / 98 | 61.0 / 24.9 | 98 / 99 | 2790 / 2808 | 10.8 / 11.5 | 5855 / 5649 |
+| Pistol fire | 18.0 / 18.0 | 554 / 146 | 65.4 / 25.9 | 99 / 99 | 2790 / 2806 | 10.9 / 11.4 | 5760 / 5704 |
+| After firing | 9.0 / 9.0 | 282 / 73 | 60.5 / 27.0 | 99 / 99 | 2791 / 2808 | 10.8 / 11.4 | 5922 / 5960 |
+
+**Repeat samples** · Values are average FPS / 1% low.
+
+| Run | City center heavy ray tracing | Port lot | Aim | Fire |
+| --- | ---: | ---: | ---: | ---: |
+| yao-city-1 | 26.55 / 16.86 | 29.52 / 25.77 | 30.04 / 15.21 | 30.73 / 23.38 |
+| vodka-city-1 | 7.04 / 1.45 | 8.02 / 7.11 | 8.08 / 6.75 | 8.14 / 6.76 |
+| vodka-city-2 | 12.54 / 10.67 | 8.20 / 7.52 | 8.39 / 6.32 | 8.56 / 7.13 |
+
+**Launch outcomes**
+
+| Attempt | Startup queue | Outcome |
+| --- | --- | --- |
+| VODKA drive 1 | Timeout at 420 s | No gameplay, closed cleanly |
+| YAO drive 1 | 55.6 s, 94,844 jobs | Waterfront and first 300 m scored |
+| VODKA drive 2 | Lazy diagnostic | Discarded for incomplete rendering |
+| YAO city 1 | 51.8 s, 94,844 jobs | City, Port and shooting scored |
+| VODKA drive 3 | 837.4 s, 91,226 jobs | Full queue, complete waterfront and drive |
+| VODKA city 1 | 21.6 s, 91,227 jobs | Port and shooting matched, first walk diverged |
+| VODKA city 2 | 263.8 s, 94,719 jobs | City matched, Port repeat |
+| YAO city 2 | 46.7 s, 94,844 jobs | 15:00:27 Pacific, device hung 0x887A0006 during Story entry, 12 submissions ahead of 257 lists |
+| YAO city 3 | 15.1 s, 94,844 jobs | 15:02:21 Pacific, same error just after crossing, 8 submissions ahead of 195 lists |
+
+</details>
+
+### 4K output · public v1.2.5
+
+The public v1.2.5 test used Series X, full textures, and FSR Quality (1440p internal to 4K output). Both builds were below 6 FPS at the matched City center heavy ray tracing checkpoint. During the vehicle attempt, YAO pulled out and stopped at the garage wall while VODKA stayed parked. The test yielded no matched 4K driving score.
+
+| City center heavy ray tracing | YAO v1.2.5 FPS | VODKA FPS | YAO / VODKA |
+| --- | ---: | ---: | ---: |
+| First pass | 5.45 | 1.33 | 4.10× |
+| Warm repeat | 4.82 | 1.36 | 3.54× |
+
+<details>
+<summary>4K sampled windows, VRAM, and run outcomes</summary>
+
+**Sampled windows** · Only the first pass and warm repeat are matched checkpoint pairs.
+
+| Window | Build | Seconds | Presents | Avg FPS | Batch FPS range | Longest frame (ms) | Peak queued pipelines |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First pass | YAO v1.2.5 | 16.52 | 90 | 5.45 | 5.4–5.5 | 203.7 | 0 |
+| First pass | VODKA v0.8.1 | 18.04 | 24 | 1.33 | 1.2–1.4 | 959.9 | 0 |
+| Warm repeat | YAO v1.2.5 | 31.10 | 150 | 4.82 | 4.8–4.9 | 229.4 | 0 |
+| Warm repeat | VODKA v0.8.1 | 35.23 | 48 | 1.36 | 1.3–1.4 | 930.1 | 0 |
+| Parking pullout | YAO v1.2.5 | 21.89 | 119 | 5.44 | 4.7–6.1 | 241.6 | 0 |
+| Parked throttle attempt | VODKA v0.8.1 | 18.07 | 24 | 1.33 | 1.2–1.4 | 931.0 | 0 |
+
+**VRAM** · Dedicated and shared values are Windows per-process counters. GPU-local usage and budget come from separate runtime readings. Both builds exceeded the reported GPU-local budget on the first pass.
+
+| Window | Build | Median dedicated (MiB) | Peak dedicated (MiB) | Peak shared (MiB) | Samples | GPU-local usage / budget |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| First pass | YAO v1.2.5 | 7,356 | 7,359 | 3,601 | 10 | 9,998 / 6,830 MB |
+| First pass | VODKA v0.8.1 | 6,994 | 7,039 | 5,400 | 11 | 11.0 / 6.7 GB (overlay) |
+| Warm repeat | YAO v1.2.5 | 7,413 | 7,423 | 3,647 | 20 | 9,976 / 6,854 MB |
+| Warm repeat | VODKA v0.8.1 | 6,865 | 6,873 | 5,470 | 19 | — |
+| Parking pullout | YAO v1.2.5 | 7,401 | 7,460 | 3,529 | 13 | 9,962 / 6,850 MB |
+| Parked throttle attempt | VODKA v0.8.1 | 6,885 | 6,919 | 5,472 | 12 | — |
+
+**Run outcomes**
+
+| Run | Build | Exit code | Outcome |
+| --- | --- | --- | --- |
+| yao-1 | YAO v1.2.5 | 0 | Startup warm-up completed |
+| yao-2 | YAO v1.2.5 | 0 | First matched checkpoint; vehicle entry stopped short |
+| vodka-1 | VODKA 0.8.1 | 0 | First matched checkpoint |
+| vodka-2 | VODKA 0.8.1 | 0 | Warm repeat; car stayed parked |
+| yao-4 | YAO v1.2.5 | 0 | Warm repeat; car pulled out and stopped at the garage wall |
+| vodka-3 | VODKA 0.8.1 | 0 | Longer attempt stopped before the throttle window |
+
+</details>
+
 ## Estimated performance
 
 The tables reproduce the FPS ranges shown in YAO Setup at the four standard output resolutions. They estimate rendered FPS with the cap removed and Special Features, including frame generation and Squeezer, turned off.
