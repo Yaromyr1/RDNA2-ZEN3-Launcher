@@ -20,7 +20,7 @@ Local measurements from December 20–21, 2026, on a Radeon RX 6600 (8 GB), Ryze
 
 ![YAO 1.2.5 vs VODKA 0.8.1 on RX 6600. The chart shows average FPS at 1080p and 4K, plus peak dedicated and shared GPU memory during the 4K warm repeat.](assets/benchmarks/yao-vodka-rx6600.png)
 
-*The 1080p measurements used the private City C5 runtime. The 4K measurements used the public 1.2.5 release.*
+*The 1080p measurements used the City C5 runtime (earlier version of the SQ2 Runtime99). The 4K measurements used the SQ2 Runtime99 (part of public 1.2.5 release).*
 
 <details>
 <summary>Test settings and measurement</summary>
