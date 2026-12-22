@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAO Launcher</title>
+<link rel="icon" href="/yao.png" type="image/png" sizes="256x256">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guide.css">
+<script defer src="/help.js"></script>
+<script defer src="/bridge.js"></script>
+<script defer src="/squeezer-curve.js"></script>
+<script defer src="/launcher.js"></script>
+</head>
+<body>
+<div class="shell">
+<template id="squeezerShortcut">
+  <button type="button" class="sqJump" title="Open Frame Rate Squeezer" aria-label="Open Frame Rate Squeezer" aria-controls="special">
+    <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+      <g stroke="currentColor" stroke-width="3.1" stroke-linecap="round">
+        <path d="M4.45 21.5a11 11 0 0 1-.92-8.9" opacity=".58"/>
+        <path d="M5.5 9a11 11 0 0 1 6.55-3.83" opacity=".8"/>
+        <path d="M16 5.18a11 11 0 0 1 4.4 1.88M24.25 12A11 11 0 0 1 23.55 21.5"/>
+      </g>
+      <path d="M11.98 13.83 24.25 5.84a.55.55 0 0 1 .75.79L16.2 18a3 3 0 1 1-4.22-4.17Z" fill="var(--dial-needle)"/>
+      <circle cx="14" cy="16" r="1.15" fill="var(--dial-pin)"/>
+    </svg>
+  </button>
+</template>
+<header class="top">
+  <div class="brand"><img class="mark" src="/yao.png" alt="" width="48" height="48"><div><strong>YAO Launcher</strong><small>ZEN 3 / RDNA 2 EDITION</small></div></div>
+  <div class="row top-actions"><span class="badge mono" id="statusBadge">Connecting</span><button class="btn data-dock" id="dataButton" disabled type="button" aria-controls="myData" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8m-8 3h5"/></svg>My Data</button><button type="button" class="btn ghost mini-btn" id="modsBtn" disabled>Mods</button><button type="button" class="btn ghost mini-btn" id="updates" disabled>Updates</button><button type="button" class="btn ghost mini-btn" id="save" disabled>Save changes</button></div>
+</header>
+<div id="notice" hidden role="alert"><span id="problem"></span><button type="button" id="dismiss" class="btn ghost mini-btn">Dismiss</button></div>
+<noscript>Enable JavaScript to run the YAO launcher.</noscript>
+<div class="layout"><nav class="step-nav" aria-label="Launcher steps"><div class="hero" id="gameCard">
+  <img class="art" id="launcherArtwork" src="/setup-banner.png" alt="">
+  <div class="heroCopy" id="launcherCard"><b>Select your game folder</b></div>
+  <img class="art" id="gameArtwork" alt="" hidden>
+  <div class="heroCopy" id="gameTitle" hidden><span class="eyebrow">Your game</span><b>Grand Theft Auto VI</b></div>
+</div><div class="progressLabel"><span id="stepCount">Step 1 of 6</span><span id="progressText">Setup</span></div>
+<progress id="stepProgress" value="1" max="6" aria-label="Setup progress"></progress><ol class="steps">
+<li><button type="button" data-go="0" aria-current="step" aria-controls="setup"><span class="stepnum">01</span><span><b>Setup</b><small>Card & game profile</small></span></button></li>
+<li><button type="button" data-go="1" disabled aria-controls="controls"><span class="stepnum">02</span><span><b>Controls</b><small>Keyboard or controller</small></span></button></li>
+<li><button type="button" data-go="2" disabled aria-controls="performance"><span class="stepnum">03</span><span><b>Graphics</b><small>Picture quality</small></span></button></li>
+<li><button type="button" data-go="3" disabled aria-controls="runtime"><span class="stepnum">04</span><span><b>Runtime</b><small>Memory & loading</small></span></button></li>
+<li><button type="button" data-go="4" disabled aria-controls="special"><span class="stepnum">05</span><span><b>Special Features</b><small>Frame rate & extras</small></span></button></li>
+<li><button type="button" data-go="5" disabled aria-controls="launch"><span class="stepnum">06</span><span><b>Review & play</b><small>Check your choices</small></span></button></li>
+</ol><details class="profilePeek"><summary>Current settings</summary><dl class="spec" id="sideSummary"></dl></details><p class="nav-foot">YAO <span id="launcherVersion"></span></p></nav>
+<div class="workspace" inert><main class="main" id="main">
+<section class="page" id="setup" aria-labelledby="setupTitle">
+<p class="eyebrow">Setup</p><h1 id="setupTitle" tabindex="-1">Set up your game</h1><p class="intro">Choose your card and profile, then confirm the <button type="button" id="folderJump">game folder</button>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<form id="setupForm">
+<div id="standardOptions" class="normalOnly">
+  <section id="runtimeOptions" aria-labelledby="cardStep">
+    <div class="cardHeading">
+      <div><p class="cardKicker">RX 6000 SERIES</p><h2 id="cardStep">Card preset &amp; game profile</h2></div>
+      <button type="button" id="resetPreset" class="btn ghost mini-btn">Reset preset</button>
+    </div>
+    <div class="cardFields">
+      <div class="field"><label for="preset">Graphics card preset</label>
+        <select id="preset" data-config="graphics_preset" aria-describedby="cardDetected"></select>
+        <p id="cardDetected" class="hint"></p>
+      </div>
+      <div class="field"><label for="resolution">Screen resolution</label><select id="resolution" data-config="resolution"></select>
+    <div class="row"><span class="hint" id="displayHint">Reading display information…</span><button class="btn ghost mini-btn" type="button" id="useDisplay" hidden>Use detected size</button></div>
+  </div>
+
+    </div>
+    <h3 id="hardwareProfile">Game profile</h3>
+    <div class="options" role="group" aria-labelledby="hardwareProfile">
+      <label class="option"><input type="radio" name="hardware" value="Series S" data-config="profile"><span><b>Xbox Series S</b><small>Lower memory demand</small></span></label>
+      <label class="option"><input type="radio" name="hardware" value="Series X" data-config="profile"><span><b>Xbox Series X</b><small>Higher memory demand</small></span></label>
+    </div>
+
+    <div id="cardGuide" hidden>
+      <div class="estimateHead" role="status" aria-live="polite" aria-atomic="true">
+        <div><h3 id="cardPicked"></h3><p id="estimateMode"></p></div>
+        <div id="estimateValue"></div>
+      </div>
+      <p class="baseNote" id="baseNote">Estimated real FPS with no cap and all Special Features off, including Squeezer and frame generation.</p>
+      <p class="cardWarning" id="cardWarning" hidden></p>
+      <div class="fpsScroller" role="region" tabindex="0" aria-label="Estimated frame rates by resolution and FSR mode">
+        <table id="fpsTable" aria-describedby="baseNote"><thead></thead><tbody></tbody></table>
+      </div>
+      <p class="projection" id="projection"></p>
+      <details id="fpsHelp"><summary>Not getting FPS within this range?</summary>
+        <ol>
+          <li><b>Check the comparison.</b> Match the game profile, output resolution and FSR mode above. Turn off Special Features, including <span id="helpSqueeze">Squeezer</span> and frame generation. Compare real FPS.</li>
+          <li><b>Stuck at a round number?</b> Check the frame-rate cap in Special Features, VSync and any driver limiter. Try Uncapped for this test.</li>
+          <li><b>Confirm the GPU.</b> Check the card detected in Setup. On a laptop, plug in and use the dedicated GPU for the game. Check for power limits, high temperatures and background recording.</li>
+          <li><b>Repeat the same route.</b> Let shaders finish preparing. Compare a second pass after loading. Crowds, traffic and streaming can lower city FPS.</li>
+          <li><b>Try one change at a time.</b> If a faster FSR mode helps, the GPU may be limiting FPS. If it barely changes, close CPU-heavy apps and try Series S. For stutters or missing detail, check VRAM usage and try a lower resolution.</li>
+          <li><b>Still slow?</b> Check your AMD driver and open Review &amp; play → Launch log. Note the GPU, CPU, profile, FSR mode, resolution and location when reporting the issue.</li>
+        </ol>
+      </details>
+      <details id="estimateInfo"><summary>How are these FPS ranges estimated?</summary>
+        <p id="estimateBasis"></p><p id="estimateScale"></p>
+      </details>
+    </div>
+    <div class="cardFooter"><span class="hint" id="defaultsHint"></span><button type="button" class="btn ghost mini-btn" id="resetDefaults">Reset to defaults</button></div>
+  </section>
+</div>
+  <div class="field"><label for="folder">Game folder</label>
+    <div class="line"><input id="folder" class="input" type="text" autocomplete="off" placeholder="D:\Games\YourGame" aria-describedby="folderHint folderError" data-config="game_dir"><button class="btn" type="button" id="browse" data-pick="game_dir">Browse</button></div>
+    <p id="folderHint" class="hint">Select the folder containing game_scarlett_master.exe.</p>
+    <p class="error" id="folderError" role="alert" hidden></p>
+  </div>
+<h2 class="familyTitle">Hardware detection</h2><div class="familyGroup" role="group" aria-label="Graphics card">
+<button type="button" data-family="Auto"><b>Auto (default)</b><small id="autoName">Detect hardware</small></button>
+<button type="button" data-family="RX 6000"><b>RX 6000 series</b><small>RDNA 2</small></button>
+<button type="button" data-family="RX 500"><b>RX 500 series</b><small>Unfinished · Testing only</small></button></div>
+<div class="polOnly rxWarning" role="note" hidden><strong>RX 500 support is unfinished</strong><p>This is an early test version. The game may run very slowly, show broken graphics, crash or fail to start. Use it for testing only.</p></div>
+<details class="section pcDetails"><summary>What did YAO detect?</summary><div class="machine"><strong id="gpuName"></strong><p id="cpuInfo"></p><p id="recommend"></p></div><div class="context hardware"><div class="detail"><div class="row"><h2>Detected hardware</h2><button class="btn ghost" type="button" id="detect">Scan again</button></div><dl class="spec" id="hardwareData"></dl><p class="hint" id="detectionNote"></p></div></div></details>
+
+
+
+
+
+<div class="polOnly" hidden><div class="row section"><h2>RX 500 defaults</h2><button type="button" class="btn ghost mini-btn" id="resetPol">Reset RX 500 settings</button></div>
+<p class="hint">Series S · 720p · 30 FPS cap · Frame generation off. Reset keeps controls, folders and RX 6000 preferences.</p></div><details id="compatibilityNotice">
+  <summary>
+    <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.3"/></svg>
+    Compatibility &amp; first launch
+  </summary>
+  <div class="compatibility-copy">
+<p>Use Auto for your graphics card. The RX 500 option is experimental and uses its own settings. For the RX 6600, you can choose the optimized version in Runtime.</p>
+<p>The first launch may take longer while YAO prepares graphics files. If the game closes, check Review &amp; play → Launch log.</p>
+<button type="button" class="btn mini-btn" id="closeCompatibility">Got it</button></div></details>
+  <div class="actions"><button class="btn ghost" id="quickReview" type="button">Go to review →</button><button class="btn primary forward" type="submit">Next · Controls →</button></div>
+</form>
+</section>
+
+<section class="page" id="controls" aria-labelledby="controlsTitle" hidden>
+<p class="eyebrow">Controls</p><h1 id="controlsTitle" tabindex="-1">How do you play?</h1><p class="intro">Choose an input method. You can keep the standard buttons or change them below.</p>
+<div class="options" role="group" aria-label="Input mode">
+  <label class="option"><input type="radio" name="inputType" value="Keyboard and mouse" data-config="input_mode"><span><b>Keyboard &amp; mouse</b><small>Mouse aiming and keyboard movement</small></span></label>
+  <label class="option"><input type="radio" name="inputType" value="Controller" data-config="input_mode"><span><b>Controller</b><small>Thumbsticks and analog movement</small></span></label>
+  <label class="option compact"><input type="radio" name="inputType" value="Automatic" data-config="input_mode"><span><b>Automatic switching</b></span></label>
+  <label class="option compact normalOnly"><input type="radio" name="inputType" value="Use runtime setting" data-config="input_mode"><span><b>Use the game’s setting</b></span></label>
+</div>
+<div class="polOnly" hidden><div class="two controlsgrid polGrid"><div class="field"><label for="pol_fire">Shoot / RT</label><select id="pol_fire" data-config="pol_fire"></select></div><div class="field"><label for="pol_aim">Aim / LT</label><select id="pol_aim" data-config="pol_aim"></select></div><div class="field"><label for="pol_stick">Right stick click</label><select id="pol_stick" data-config="pol_stick"></select></div></div><label class="row toggle"><span><b>Native mouse aiming</b></span><input type="checkbox" role="switch" data-config="pol_native"></label><label class="row toggle"><span><b>Invert vertical mouse movement</b></span><input type="checkbox" role="switch" data-config="pol_invert"></label><label class="row toggle"><span><b>Keep cursor inside game</b></span><input type="checkbox" role="switch" data-config="pol_clip"></label><p class="hint">Keyboard bindings and stick settings are shared between profiles. F11 toggles fullscreen.</p></div><div id="kbmPanel" class="section">
+  <h2>Keyboard &amp; mouse settings</h2>
+  <div class="row"><label for="mouse">Mouse sensitivity</label><input id="mouse" class="input numeric" type="number" min="0.01" max="100" step="any" data-config="controls.sensitivity"></div>
+  <details class="section"><summary>Keyboard &amp; mouse bindings</summary><div class="binding-grid" id="bindings"></div></details>
+</div>
+<details id="padPanel" class="section" hidden>
+<summary>Controller sensitivity &amp; dead zones</summary>
+  <div class="two controlsgrid" id="stickGrid"></div>
+  <p class="hint">Negative dead zones reduce the game's built-in dead zone.</p>
+</details>
+<details class="section normalOnly"><summary>Launcher hotkeys</summary><div class="binding-grid" id="hotkeys"></div></details>
+<details class="section polOnly" id="polarisHotkeys" hidden>
+  <summary>RX 500 hotkeys (fixed)</summary>
+  <p class="hint"><kbd>F3</kbd> toggles the performance panel. <kbd>F11</kbd> toggles borderless fullscreen.</p>
+  <p class="hint">With native mouse aiming enabled and controller-only mode off: <kbd>F8</kbd> toggles vehicle camera auto-center bypass, <kbd>F9</kbd> toggles manual mouse capture, and <kbd>[</kbd> / <kbd>]</kbd> lower / raise mouse sensitivity.</p>
+  <p class="hint">The <kbd>F10</kbd> settings overlay is not available on RX 500. Use Launch → Live RX 500 settings while playing to change maximum texture size or ambient lighting, or lower or disable frame generation if it was enabled at launch. Set render resolution and upscaler before launch.</p>
+</details>
+<div class="actions"><button type="button" class="btn ghost" data-go="0">← Back</button><button type="button" class="btn primary" data-next="2">Next · Graphics →</button></div>
+</section>
+
+<section class="page" id="performance" aria-labelledby="performanceTitle" hidden>
+<p class="eyebrow">Graphics</p><h1 id="performanceTitle" tabindex="-1">Choose picture quality</h1><p class="intro">Choose how the game renders at your selected output size.</p><div class="polOnly" hidden><div class="row section"><h2>Graphics preset</h2><button type="button" class="btn ghost mini-btn" id="resetPolGraphics">Reset graphics</button></div>
+<div class="familyGroup"><button type="button" data-look="Fast">Performance</button><button type="button" data-look="Everyday">Balanced</button><button type="button" data-look="Sharp">Quality</button></div>
+<p class="hint" id="lookHint"></p><div class="two controlsgrid polGrid"><div class="field"><label for="pol_scale">Upscaler</label><select id="pol_scale" data-config="pol_scale"></select></div><div class="field"><label for="pol_output">Game resolution</label><select id="pol_output" data-config="pol_output"></select></div><div class="field"><label for="pol_fg">Frame generation</label><select id="pol_fg" data-config="pol_fg"></select></div><div class="field"><label for="pol_cap">Base FPS cap</label><select id="pol_cap" data-config="pol_cap"></select></div><div class="field"><label for="pol_floor">Pause FG below (FPS)</label><select id="pol_floor" data-config="pol_floor"></select></div><div class="field"><label for="pol_sharp">CAS sharpening</label><select id="pol_sharp" data-config="pol_sharp"></select></div></div><p id="scaleHint" class="machine"></p><h2 class="section">Textures and lighting</h2><div class="two controlsgrid polGrid"><div class="field"><label for="pol_texture">Texture limit (px)</label><select id="pol_texture" data-config="pol_texture"></select></div><div class="field"><label for="pol_filter">Anisotropic filtering</label><select id="pol_filter" data-config="pol_filter"></select></div><div class="field"><label for="pol_bias">Mip bias</label><select id="pol_bias" data-config="pol_bias"></select></div><div class="field"><label for="pol_lighting">Ambient light</label><select id="pol_lighting" data-config="pol_lighting"></select></div></div><label class="row toggle"><span><b>Sun shadows</b></span><input type="checkbox" role="switch" data-config="pol_sun"></label><label class="row toggle"><span><b>Reduce distant detail and effects</b></span><input type="checkbox" role="switch" data-config="pol_detail"></label><p class="hint">Generated frames can introduce artifacts and reduce base FPS. FSR modes are experimental. Return to Title 2/3 if loading fails.</p></div><div class="normalOnly">
+<div class="section"><h2 id="renderMode">Picture quality (FSR)</h2><div class="options three" role="group" aria-labelledby="renderMode" id="renderChoices"></div>
+<p class="hint" id="renderHint"></p></div>
+<div class="frameJump"><p class="hint" id="modeLink"></p><button type="button" class="btn ghost mini-btn" data-go="4">Edit frame mode →</button></div><div class="two controlsgrid">
+<div id="regularSlot">  <div class="field" id="capField">
+    <label id="capLabel" for="cap">Frame-rate cap (FPS)</label>
+    <div class="row">
+      <input id="cap" class="input numeric" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="FPS" required>
+      <label id="freeWrap" class="row"><input id="freeCap" type="checkbox">Uncapped</label>
+    </div>
+  </div></div>
+
+
+
+
+
+
+  <div class="field"><label for="textures">Texture quality</label><select id="textures" data-config="texture"></select></div>
+</div>
+<details class="section"><summary>Motion blur, input delay &amp; hair</summary>
+
+
+    <div class="field"><label for="hair">Memory for hair detail</label><select id="hair" data-config="hair_gpu_memory_budget" aria-describedby="hairHint"></select><p class="hint" id="hairHint" hidden>Available after the game creates its profile. Reopen the launcher afterward.</p></div>
+
+
+  <label class="row toggle"><span><b>AMD Anti-Lag 2</b></span><input type="checkbox" role="switch" data-config="amd_antilag" aria-describedby="antiHint"></label>
+  <p class="hint" id="antiHint">Available with RX 6600 Optimized and frame generation off.</p>
+  <label class="row toggle"><span><b>Allow motion blur</b></span><input type="checkbox" role="switch" data-config="disable_motion_blur" data-invert></label>
+</details>
+<details class="section"><summary>Sharpening &amp; object detail</summary>
+  <div class="two controlsgrid">
+    <div class="field"><label for="sharpening">FSR sharpening</label><select id="sharpening" data-config="sharpening"></select></div>
+    <div class="field"><label for="objectDetail">Object detail distance</label><select id="objectDetail" data-config="object_detail" aria-describedby="objectAuto"></select><p class="hint" id="objectAuto" hidden>Squeezer controls object distance at 1×. Your manual choice is saved.</p></div>
+  </div>
+</details>
+<details class="section" id="advancedGraphics">
+  <summary>Advanced graphics<span id="advancedLockLabel" hidden></span></summary>
+  <p class="hint" id="advancedLockHint" hidden>Choose another frame mode in Special Features to edit these settings. Squeezer turns off Hide tiny objects and can reduce reflection and shadow samples. Your manual choices are shown below.</p>
+  <p class="hint" id="advancedIntro">Experimental · Applies on the next launch across all presets. Game setting lets the game choose.</p>
+  <p class="hint" id="profileHint" hidden>Some controls need a compatible game profile. Start the game once and reopen the launcher.</p>
+  <div class="two controlsgrid">
+    <div class="field"><label for="shadow_soft_shadows">Soft shadows</label><select id="shadow_soft_shadows" data-config="shadow_soft_shadows"></select></div>
+    <div class="field"><label for="directional_shadow_quality">Sun shadows</label><select id="directional_shadow_quality" data-config="directional_shadow_quality"></select></div>
+    <div class="field"><label for="ssro_sample_count">Reflection and shadow samples</label><select id="ssro_sample_count" data-config="ssro_sample_count"></select></div>
+    <div class="field"><label for="mirror_quality">Mirror quality</label><select id="mirror_quality" data-config="mirror_quality"></select></div>
+    <div class="field"><label for="grass_lod">Grass detail distance</label><select id="grass_lod" data-config="grass_lod"></select></div>
+    <div class="field"><label for="small_cull_threshold">Hide tiny objects</label><select id="small_cull_threshold" data-config="small_cull_threshold"></select></div>
+    <div class="field"><label for="lighting_quality">Lighting quality</label><select id="lighting_quality" data-config="lighting_quality"></select></div>
+    <div class="field"><label for="water_lighting_quality">Water lighting</label><select id="water_lighting_quality" data-config="water_lighting_quality"></select></div>
+    <div class="field"><label for="particle_quality">Particles</label><select id="particle_quality" data-config="particle_quality"></select></div>
+    <div class="field"><label for="decal_quality">Decals</label><select id="decal_quality" data-config="decal_quality"></select></div>
+    <div class="field"><label for="subsurface_scatter_quality">Subsurface scattering</label><select id="subsurface_scatter_quality" data-config="subsurface_scatter_quality"></select></div>
+  </div>
+  <p class="hint">Fewer samples can add noise. Higher culling hides small objects sooner. Shorter grass distance can make detail changes more visible.</p>
+  <button class="btn ghost" type="button" id="resetAdvanced">Reset advanced graphics</button>
+</details>
+</div>
+<div class="machine polOnly" role="note" aria-labelledby="rtAvailabilityTitle" hidden>
+  <strong id="rtAvailabilityTitle">RX 500 lighting</strong>
+  <div>YAO uses simpler lighting on RX 500 cards. There is no separate ray tracing switch.</div>
+</div>
+<div class="actions"><button type="button" class="btn ghost" data-go="1">← Back</button><button type="button" class="btn primary" data-next="3">Next · Runtime →</button></div>
+</section>
+
+<section class="page" id="runtime" aria-labelledby="runtimeTitle" hidden>
+<p class="eyebrow">Runtime</p>
+<h1 id="runtimeTitle" tabindex="-1">How the game runs</h1>
+<p class="intro">You can keep these settings. Open the extra options only if you need to change loading or memory use.</p><div class="polOnly" hidden><h2 class="section">GPU and streaming budgets</h2><div class="two controlsgrid polGrid"><div class="field"><label for="pol_vram">GPU budget (MiB)</label><select id="pol_vram" data-config="pol_vram"></select></div><div class="field"><label for="pol_stream">Streaming budget (MiB)</label><select id="pol_stream" data-config="pol_stream"></select></div></div><p class="machine" id="polBudget"></p><p class="hint">Streaming limits textures in dedicated memory. It shares the GPU budget with render targets and buffers. Windows can lower the limit under pressure.</p><details class="section"><summary>Processor, memory &amp; loading</summary><div class="two controlsgrid polGrid"><div class="field"><label for="pol_memory">System memory</label><select id="pol_memory" data-config="pol_memory"></select></div><div class="field"><label for="pol_storage">Game drive</label><select id="pol_storage" data-config="pol_storage"></select></div><div class="field"><label for="pol_workers">Pipeline workers</label><select id="pol_workers" data-config="pol_workers"></select></div><div class="field"><label for="pol_stage">Space for texture uploads (MiB)</label><select id="pol_stage" data-config="pol_stage"></select></div></div><p id="cpuPlan" class="hint"></p><label class="row toggle"><span><b>Multicore rendering and streaming</b></span><input type="checkbox" role="switch" data-config="pol_boost"></label><label class="row toggle"><span><b>Cache repeated buffer lookups</b></span><input type="checkbox" role="switch" data-config="pol_lookup"></label><label class="row toggle"><span><b>Reuse overlapping buffers</b><small>Use an existing GPU buffer when it covers the whole requested range. Turn off if you see corruption.</small></span><input type="checkbox" role="switch" data-config="pol_reuse"></label><label class="row toggle"><span><b>Alternate GPU transfers · experimental</b><small>Enable GPU copy and fill steps. Turn off if walls disappear or meshes stretch.</small></span><input type="checkbox" role="switch" data-config="pol_relay2"></label><label class="row toggle"><span><b>Half-rate shadow draws · experimental</b><small>Skip some shadow draws every other frame. Shadows may flicker.</small></span><input type="checkbox" role="switch" data-config="pol_half_shadow"></label><div class="field"><label for="pol_placement">GPU memory placement</label><select id="pol_placement" data-config="pol_placement"></select><small>B and C are experimental options for 8 GB cards.</small></div><div class="field"><b>Automatic shader preparation</b><small>YAO prepares all compatible shaders and priority pipelines before play. It reuses verified results on later launches.</small></div><label class="row toggle"><span><b>Include all recorded pipelines</b><small>Optional. The first full pass can take hours. New pipelines can still appear during play.</small></span><input type="checkbox" role="switch" data-config="pol_full_book"></label><label class="row toggle"><span><b>Memory guard · stop on severe pressure</b></span><input type="checkbox" role="switch" data-config="pol_guard"></label></details></div><div class="normalOnly">
+<div class="two controlsgrid runtime-engine">
+<div class="field"><label for="yaoEngine">Game software</label><select id="yaoEngine" data-config="yao_engine" aria-describedby="engineHint"></select></div>
+  <div class="field controlsgrid"><label for="cpuMode">CPU mode</label>
+    <select id="cpuMode" aria-describedby="cpuHint">
+      <option value="autoFG" hidden disabled>Automatic</option>
+      <option value="standard">Standard</option>
+      <option value="direct">Direct graphics</option>
+      <option value="hybrid">Hybrid graphics (experimental)</option>
+      <option value="limited">Limit CPU threads</option>
+    </select>
+</div></div>
+<p class="hint" id="engineHint"></p>
+    <p class="hint" id="cpuHint"></p>
+
+
+
+
+
+
+
+
+<details class="section"><summary>Memory budgets</summary>
+
+
+
+
+
+  <div id="rxBudgets">
+  <div class="two controlsgrid">
+    <div class="field"><label for="streamBudget">Stream budget (MiB)</label>
+      <select id="streamBudget" data-config="stream_budget" data-mib="streamMiB" aria-controls="streamMiB"></select>
+      <input class="input" id="streamMiB" aria-label="Custom stream budget in MiB" placeholder="Enter MiB" inputmode="numeric" maxlength="7" hidden>
+    </div>
+    <div class="field"><label for="gpuBudget">GPU budget (MiB)</label>
+      <select id="gpuBudget" data-config="card_budget" data-mib="gpuMiB" aria-controls="gpuMiB"></select>
+      <input class="input" id="gpuMiB" aria-label="Custom GPU budget in MiB" placeholder="Enter MiB" inputmode="numeric" maxlength="7" hidden>
+    </div>
+  </div>
+  <p class="hint" id="streamHint">Squeezer sizes default streaming for the detected RX 6000 card.</p>
+  </div>
+  <p class="hint" id="autoBudget" hidden>YAO Universal uses automatic GPU and streaming budgets.</p>
+</details>
+<details class="section"><summary>Pipelines &amp; shaders</summary>
+  <div class="field"><label for="workers">Pipeline workers</label><select id="workers" data-config="preload_threads" aria-describedby="workerHint"></select><small id="workerHint"></small></div>
+
+
+
+  <label class="row toggle"><span>AMD shader compatibility</span><input type="checkbox" role="switch" data-config="shader_compatibility"></label>
+  <label class="row toggle"><span>Preload shader cache only<span class="hint">Builds the cache and exits before gameplay.</span></span><input type="checkbox" role="switch" data-config="preload_shaders"></label>
+</details>
+
+
+
+
+</div><div class="actions"><button type="button" class="btn ghost" data-go="2">← Back</button><button type="button" class="btn primary" data-next="4">Next · Special Features →</button></div>
+</section>
+<section class="page" id="special" aria-labelledby="specialTitle" hidden>
+<p class="eyebrow">Optional tools</p><h1 id="specialTitle" tabindex="-1">Special Features</h1><p class="intro">These features are optional. Choose how to handle slow frames and which in-game tools to use.</p>
+<div class="normalOnly">
+<div class="squeezePanel">
+<div class="sqHeading"><h2 id="sqName" tabindex="-1">Frame Rate Squeezer</h2><span class="sqTag">Prototype</span></div>
+<p class="sqIntro">Squeezer protects nearby textures and manages object distance automatically.</p>
+<div class="two controlsgrid">
+    <div class="field"><label for="fg">Frame mode</label><div id="sqChoice"><select id="fg" data-config="frame_generation" aria-describedby="fgHint fgCPU"></select></div></div>
+<div id="adaptiveSlot"></div>
+</div>
+  <p class="hint" id="fgHint"></p>
+  <div id="fgCPU" class="cpu-plan" role="status" aria-atomic="true">
+    <strong id="fgCPUName"></strong>
+    <span id="fgCPUWhy"></span>
+  </div>
+<div id="adaptiveDetailField" class="field" hidden>
+  <label for="adaptiveDetail">Object detail distance</label>
+  <select id="adaptiveDetail" data-config="object_detail" aria-describedby="adaptiveDetailHint"></select>
+  <p class="hint" id="adaptiveDetailHint">Shared with Graphics. Changing either selection updates both.</p>
+</div>
+<div id="sqAssistOptions" hidden>
+  <div class="field">
+    <label for="sqFG">Squeezer frame generation</label>
+    <select id="sqFG" data-config="squeeze_assistance" aria-describedby="sqFGHint"></select>
+  </div>
+  <p class="hint" id="sqFGHint" aria-live="polite"></p>
+</div>
+<div id="blurOptions" hidden>
+  <label class="row toggle"><span><b>Stronger motion blur</b></span><input type="checkbox" id="fgBlur" role="switch" data-config="fg_blur" aria-describedby="blurHint"></label>
+  <p class="hint" id="blurHint"></p>
+</div>
+<div id="sqSettings" hidden>
+<div id="sqLowerScaleOptions" hidden>
+  <label class="row toggle"><span><b>Slightly lower internal resolution</b></span><input type="checkbox" id="sqLowerScale" role="switch" data-config="squeeze_lower_scale" aria-describedby="sqLowerScaleHint"></label>
+  <p class="hint" id="sqLowerScaleHint">Uses a 62.5% internal scale with 1080p FSR Quality. Fine detail can look softer.</p>
+</div>
+<div id="sqRisk">
+  <label class="row toggle"><span><b>Reach FPS at all costs</b></span><input type="checkbox" id="sqAll" role="switch" data-config="squeeze_all" aria-describedby="sqRiskHint"></label>
+  <p class="hint" id="sqRiskHint">After effects, each texture band reaches its lowest detail before the next closer band changes. Object distance drops last, down to 0.25×. Nearby objects can disappear and FPS may still fall short.</p>
+</div>
+<div id="sqFactorField" hidden>
+  <div class="field">
+    <label for="sqFactor">De-escalation factor</label>
+    <select id="sqFactor" data-config="squeeze_factor" aria-describedby="sqCurveInfo"></select>
+  </div>
+  <figure class="sqCurve">
+    <canvas id="sqCurve" role="img" aria-label="An inward wave simplifies objects around a player while the simulated FPS rises. Distance markers show 2,000, 512, and 64 game units." aria-describedby="sqCurveInfo"></canvas>
+    <figcaption>
+      <div class="sqCurveStatus"><span id="sqCurveBand"></span><button id="sqCurveReplay" type="button" class="btn ghost">Replay</button></div>
+      <p class="hint" id="sqCurveInfo"></p>
+    </figcaption>
+  </figure>
+</div>
+<div class="field"><label for="sqFloor">Distant texture range</label><select id="sqFloor" data-config="squeeze_floor"></select></div>
+<p class="hint" id="sqPlan"></p>
+</div>
+<div id="sqMeter" hidden>
+<div class="sqBreakdown"><span id="sqReal"></span><span id="sqAssist"></span></div>
+<div class="sqTrack"><i></i></div>
+<p class="hint">At most one generated frame per two real frames. Buffering can add input delay. Check REAL FPS and FG FPS in the overlay.</p>
+</div></div>
+<details class="section"><summary>Graphics &amp; pipeline tools</summary>
+    <label class="row toggle"><span><b>Early texture placement</b><br><small>RX 6600 Optimized only</small></span><input type="checkbox" role="switch" data-config="early_texture_placement"></label>
+  <label class="row toggle"><span><b>CPU buffer lookup</b><span class="hint" id="bufferHint">Reuses buffer search results during graphics recording.</span></span><input type="checkbox" role="switch" data-config="buffer_lookup" aria-describedby="bufferHint"></label>  <label class="row toggle"><span>Keep known pipelines warm</span><input type="checkbox" role="switch" data-config="retain_pipelines"></label>
+  <label class="row toggle"><span>Route pipeline preload</span><input type="checkbox" role="switch" data-config="route_preload"></label>
+  <label class="row toggle"><span>Short pipeline wait budget<span class="hint">May skip draws when pipelines miss the deadline.</span></span><input type="checkbox" role="switch" data-config="reduce_pipeline_hitches"></label>
+</details>
+<details class="section" id="textureCacheOptions"><summary>Texture cache &amp; memory</summary>
+    <label class="row toggle"><span><b>Adaptive texture caching</b></span><input type="checkbox" role="switch" data-config="adaptive_texture_cache"></label>
+    <div class="field"><label for="textureReserve">Texture cache reserve</label><select id="textureReserve" data-config="texture_cache_reserve"></select></div>
+    <p class="hint">RX 6600 Optimized only. Auto retains up to 320 MiB of reusable texture memory and reduces the reserve as VRAM fills.</p>
+  <label class="row toggle"><span><b>Long-session memory</b><br><small>Experimental · Series S, 1080p, RX 6600 Optimized with early placement</small></span><input type="checkbox" role="switch" data-config="long_session_memory" aria-describedby="memoryHint"></label>
+  <p class="hint" id="memoryHint">Limits the GPU budget request to 6144 MiB and retains up to 48 MiB of reusable textures. Overrides the texture cache reserve. Tested with FSR Quality and frame generation off.</p>
+</details>
+<details class="section"><summary>Runtime Refresh &amp; recovery</summary>
+<div class="runtime-refresh">
+  <label class="row toggle"><span><b>Runtime Refresh</b><br><small>Frame generation off · RX 6600 also needs early placement</small></span><input type="checkbox" role="switch" data-config="gpu_recovery"></label>
+<p class="hint">Use your key in game or the button on Launch to free unused graphics memory and idle decoder buffers. A brief stutter is possible.</p>
+  <div class="field"><label for="recoveryKey">Refresh key</label><button type="button" class="btn ghost" id="recoveryKey" data-bind="recovery_key" aria-describedby="recoveryHint"></button><small id="recoveryHint">Click to bind a key. Refresh has a 30-second cooldown. Enabling it pauses CPU buffer lookup.</small></div>
+  <label class="row toggle"><span><b>Automatic recovery</b><br><small>Releases empty heaps after 30 seconds of memory pressure. Waits five minutes before retrying.</small></span><input type="checkbox" role="switch" data-config="recovery_auto"></label>
+</div>
+</details>
+<details class="section" id="runtimeTools"><summary>Diagnostics</summary>
+  <label class="row toggle"><span><b>GPU profiler</b></span><input type="checkbox" role="switch" data-config="gpu_profiler" aria-describedby="profilerHint"></label>
+<p class="hint" id="profilerHint">Records GPU timings, memory and frame pacing. May reduce FPS. Open the log folder after exit for the report.</p>
+</details>
+</div>
+<div class="section" id="gameExtras"><h2>In-game features</h2>
+  <label class="row toggle"><span><b>In-game YAO mod menu</b><span class="hint">Press backslash or B / Circle + D-pad Left in game.</span></span><input type="checkbox" role="switch" data-config="yao_menu" id="modMenu"></label>
+  <label class="row toggle" hidden><span><b>In-game YAO mod menu</b><span class="hint">Experimental on RX 500.</span></span><input type="checkbox" role="switch" data-config="pol_menu"></label>
+  <label class="row toggle"><span><b>Start with 50% traffic</b><span class="hint">Requires the YAO mod menu. Adjust in World &gt; Population. Pedestrians stay unchanged.</span></span><input type="checkbox" role="switch" data-config="half_traffic" id="halfTraffic"></label>
+  <label class="row toggle" hidden><span><b>Start with 50% traffic</b><span class="hint">Requires the YAO mod menu.</span></span><input type="checkbox" role="switch" data-config="pol_traffic"></label>
+  <label class="row toggle"><span><b>In-game Phone Systems</b><span class="hint" id="phoneHint">Use the iFruit browser and YouTube with or without the mod menu.</span></span><input type="checkbox" role="switch" data-config="phone_systems" id="phoneSystems" aria-describedby="phoneHint"></label>
+</div>
+<div class="actions"><button type="button" class="btn ghost" data-go="3">← Back</button><button type="button" class="btn primary" data-next="5">Next · Review &amp; play →</button></div>
+</section>
+<section class="page" id="launch" aria-labelledby="launchTitle" hidden>
+<p class="eyebrow">Review &amp; play</p><h1 id="launchTitle" tabindex="-1">Ready to play</h1><p class="intro">Check the essentials below. Select a step to make changes, or start the game.</p>
+<div class="polOnly rxWarning" role="note" hidden><strong>RX 500 support is unfinished</strong><p>This is an early test version. The game may run very slowly, show broken graphics, crash or fail to start. Use it for testing only.</p></div>
+<p id="activeMods" class="machine" hidden></p><dl id="reviewEssentials"></dl><details class="section" id="allChoices"><summary>All launch details</summary><dl class="spec" id="launchSummary"></dl></details>
+<div id="prepPanel" class="machine" hidden role="status"><div id="shaderRow" hidden><strong id="shaderLabel"></strong><progress style="width:100%;accent-color:#5dddca" id="shaderBar"></progress></div><strong id="prepLabel"></strong>
+<progress style="width:100%;accent-color:var(--active)" id="prepBar"></progress><p id="prepHint"></p></div>
+<details id="polLive" class="section" hidden><summary>Live RX 500 settings</summary>
+<p class="hint">For this session only. Frame generation can go up to the multiplier selected at startup.</p>
+<div class="two controlsgrid">
+<div class="field"><label for="liveFg">Frame generation</label><select id="liveFg"><option value="">Startup</option><option value="1">Off</option><option value="2">2x</option></select></div>
+
+<div class="field"><label for="liveTex">Max texture size</label><select id="liveTex"><option value="">Startup</option><option>256</option><option>512</option><option>1024</option><option>2048</option></select></div>
+<div class="field"><label for="liveLight">Ambient light</label><select id="liveLight"><option value="">Startup</option><option>0.1</option><option>0.25</option><option>0.5</option><option>1</option><option>1.5</option><option>2</option></select></div>
+</div><button type="button" class="btn" id="applyLive">Apply to session</button><span id="liveResult" role="status"></span></details>
+<div class="section">
+
+
+
+
+
+  <label class="row toggle"><span><b>Start in fullscreen</b><span class="hint">Alt + Enter switches display modes.</span></span><input type="checkbox" role="switch" data-config="fullscreen" id="fullscreen"></label>
+  <label class="row toggle" hidden><span><b>Start in fullscreen</b><span class="hint"><kbd>F11</kbd> switches between borderless fullscreen and windowed mode.</span></span><input type="checkbox" role="switch" data-config="pol_full"></label>
+  <label class="row toggle"><span>Start in third person</span><input type="checkbox" role="switch" data-config="third_person"></label>
+</div>
+<div class="timerbox"><div class="mono" id="timerLabel">Session time</div><output class="timer" id="sessionTime" aria-live="off">00:00:00</output><p class="hint">Measures runtime process time, including loading.</p><p class="hint" id="sessionStatus" role="status">No session running.</p></div>
+<details class="section" id="launchLogDetails"><summary>Launch log</summary>
+  <p class="hint">Current log folder</p><code class="location" id="launchLogRoot">Not reported yet.</code>
+  <p class="hint" id="launchLogState" role="status"></p>
+  <div id="startupTiming" role="group" aria-labelledby="startupTimingTitle" aria-describedby="startupTimingLimit" hidden>
+    <p class="hint" id="startupTimingTitle">Startup observations (time since the launcher received Start)</p>
+    <dl class="spec" id="startupTimingRows"></dl>
+    <p class="hint" id="startupTimingLimit">Play signal not reported. These timings do not confirm that the game was ready.</p>
+  </div>
+  <p class="hint">Check Only does not create an RX 500 session log.</p>
+  <pre id="log"></pre><button class="btn ghost mini-btn" id="openLaunchLog" type="button" data-open="logs" aria-describedby="launchLogRoot launchLogState" hidden>Open log folder</button>
+</details>
+<div class="actions"><button type="button" class="btn ghost" data-go="4">← Back</button><div class="row"><button class="btn ghost" type="button" id="stop" hidden>Close game</button><button class="btn primary" type="button" id="refreshRuntime" hidden>Runtime Refresh</button><button class="btn primary" type="button" id="start">Start game</button></div></div>
+</section>
+
+<section class="page" id="myData" aria-labelledby="dataTitle" hidden>
+<p class="eyebrow">Launcher / Files</p><h1 id="dataTitle" tabindex="-1">My Data</h1><p class="intro">See your saves, game installation and cache locations.</p>
+<section class="data-card" aria-labelledby="installTitle">
+  <h2 id="installTitle">Game installation folder</h2><output class="location" id="installLocation">Not set</output>
+  <div class="row section"><button type="button" class="btn ghost mini-btn" id="editInstall">Edit in Setup</button><button type="button" class="btn ghost mini-btn" data-open="game_dir">Open game folder</button></div>
+</section>
+<section class="data-card" aria-labelledby="savesTitle">
+  <h2 id="savesTitle">Game saves</h2><output class="location" id="saveLocation"></output>
+  <p class="hint" id="savesStatus" role="status"></p><ul class="save-list" id="saveList" aria-label="Save files" hidden></ul>
+  <div class="row section"><button class="btn ghost mini-btn" type="button" data-open="save_dir">Open saves folder</button><button class="btn ghost mini-btn" type="button" id="refreshSaves">Refresh</button></div>
+</section>
+<section class="data-card" aria-labelledby="cacheTitle">
+  <div class="row"><h2 id="cacheTitle">Saved graphics files</h2><span id="cacheFamily" class="badge"></span></div>
+  <p class="hint" id="cacheHelp"></p>
+  <div class="row section"><button type="button" class="btn ghost mini-btn" id="refreshCache">Refresh cache status</button><p class="hint" id="cacheObservation" role="status"></p></div>
+  <div class="two controlsgrid">
+    <div class="field">
+      <h3>Pipeline cache</h3>
+      <div class="normalOnly"><label for="pipelinePath">Pipeline cache folder</label><input id="pipelinePath" type="text" class="input" autocomplete="off" data-config="pipeline_path"></div>
+      <p class="hint">Open target</p><output class="location" id="pipelineHint" dir="ltr"></output>
+      <div class="row cache-actions"><button class="btn ghost mini-btn normalOnly" type="button" data-pick="pipeline_path">Browse</button><button class="btn ghost mini-btn normalOnly" type="button" data-default="pipeline_path">Default</button><button class="btn ghost mini-btn" type="button" data-open="pipeline_path" aria-describedby="pipelineHint">Open pipeline cache</button></div>
+      <p class="hint polOnly">Learned pipeline recipes and their matching shader records are stored together here. The priority list tells the runtime what to try first. It doesn't contain pipelines or shaders.</p>
+      <p class="hint" id="pipelineInventory" hidden></p><p class="hint" id="pipelineInventoryDetail" hidden></p>
+    </div>
+    <div class="field">
+      <h3>Translated shaders</h3>
+      <div class="normalOnly"><label for="shaderPath">Shader cache root</label><input id="shaderPath" type="text" class="input" autocomplete="off" data-config="shader_path"></div>
+      <p class="hint">Open target</p><output class="location" id="shaderHint" dir="ltr"></output>
+      <div class="row cache-actions"><button class="btn ghost mini-btn normalOnly" type="button" data-pick="shader_path">Browse</button><button class="btn ghost mini-btn normalOnly" type="button" data-default="shader_path">Default</button><button class="btn ghost mini-btn" type="button" data-open="shader_path" aria-describedby="shaderHint">Open shader cache</button></div>
+      <p class="hint polOnly">One shader pack can hold many translations. Each shader doesn't need its own file.</p>
+      <p class="hint" id="shaderInventory" hidden></p>
+    </div>
+  </div>
+  <details class="section polOnly"><summary>Included with YAO</summary><p class="hint">Shader replacements and a priority list ship with the launcher. They aren't files learned on this PC.</p></details>
+  <p class="hint">Cache status checks file names and sizes only. It doesn't confirm that the game has used these files or that startup preparation is complete.</p>
+</section>
+<div class="actions"><button class="btn ghost" type="button" id="returnFromData">← Back to launcher</button><button type="button" class="btn primary" id="saveData">Save changes</button></div>
+</section>
+</main>
+
+
+
+
+
+
+
+</div></div>
+<p class="foot" id="saveNote" role="status">Connecting to the launcher…</p>
+
+<span class="sr" id="announce" role="status"></span>
+</div>
+<dialog id="modDialog" aria-labelledby="modTitle">
+<div class="row"><h2 id="modTitle">Mod library</h2><button class="btn ghost" id="closeMods">Close</button></div>
+<p class="hint">Story Mode · Import a ScriptHook VI .asi or ZIP. Only ASI plugins are imported. Mods run native code, so enable only files you trust.</p>
+<div class="row section"><button id="importMod" class="btn primary">Import mod</button><span id="modCount" class="hint"></span></div>
+<div id="modError" role="alert" class="error"></div><div id="modList"></div>
+<p class="hint section">Changes apply immediately to the next launch. RX 6000 supports mods with frame generation off or at 2×. Mods that require additional files or a custom host may have limited functionality.</p>
+</dialog>
+<dialog id="updateDialog" aria-labelledby="updatesTitle">
+  <p class="eyebrow">Launcher settings</p>
+  <h2 id="updatesTitle">Launcher updates</h2>
+  <p class="intro">YAO downloads stable updates from GitHub. Verified updates install after you close the game and launcher.</p>
+  <label class="row toggle"><span><b>Automatic updates</b><small>Check and download when YAO opens</small></span><input type="checkbox" role="switch" id="autoUpdate"></label>
+  <p class="hint" id="updateStatus" role="status"></p>
+  <div class="actions update-actions"><button id="closeUpdates" class="btn ghost" type="button">Close</button><a class="btn ghost" id="visitUpdates" target="_blank" rel="noopener noreferrer" href="https://github.com/Yaromyr1/RDNA2-ZEN3-Launcher/releases">Releases ↗</a><button id="checkUpdate" class="btn primary" type="button">Check now</button></div>
+</dialog>
+<dialog id="capture" aria-labelledby="captureTitle">
+  <p class="eyebrow">Controls</p>
+  <h2 id="captureTitle">Change shortcut</h2>
+  <p class="hint" id="captureHint">Press a key or click in the box to bind a mouse button.</p>
+  <div id="captureTarget" tabindex="0">Waiting for input…</div>
+  <div class="row"><button class="btn ghost" id="clearKey" type="button">Unbind</button><button class="btn" id="resetKey" type="button">Default</button><button class="btn primary" type="button" id="cancelKey" autofocus>Cancel</button></div>
+</dialog>
+<dialog id="confirmDefaults" aria-labelledby="defaultsTitle">
+  <h2 id="defaultsTitle">Reset to defaults?</h2>
+  <p class="intro">Restore recommended settings for the detected hardware.</p>
+  <p class="hint">Keep controls, camera, phone, paths and other presets. Review the settings before saving.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cancelDefaults" autofocus>Cancel</button><button type="button" class="btn primary" id="applyDefaults">Reset to defaults</button></div>
+</dialog>
+<dialog id="confirmStop" aria-labelledby="stopTitle">
+  <h2 id="stopTitle">Close the running game?</h2>
+  <p class="intro">Save your progress in the game first. Unsaved progress can be lost.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cancelStop" autofocus>Keep playing</button><button type="button" class="btn primary" id="endSession">Close game</button></div>
+</dialog>
+</body></html>

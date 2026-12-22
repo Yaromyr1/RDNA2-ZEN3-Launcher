@@ -1,0 +1,20 @@
+{
+  "launcher_version": "1.2.6",
+  "launcher_sha256": "224f88a97ca88f502a1f863e9cb1b4044b94fa6dc52ded502d86da1d061142e9",
+  "runtime_name": "Runtime99 Squeezer Stress",
+  "squeezer_runtime_sha256": "863f25e01f68f2ab6744b671e35d1618abdf83ad62c80669e69294f351c71beb",
+  "runtime_base": "Squeezer Raw2",
+  "source_snapshot_scope": "launcher and Squeezer runtime source, excluding the documented embedded inputs",
+  "runtime_excluded_inputs": [
+    "crates/larp-formats/src/bcpack-tables.bin",
+    "crates/larp-gpu/src/phone-duckduckgo-logo.rgba",
+    "crates/larp-gpu/src/phone-youtube-favicon.rgba",
+    "crates/larp-gpu/src/pipeline/lighting_variants/2dc364df5d3278b8.dxil",
+    "crates/larp-gpu/src/pipeline/lighting_variants/34fb51b8a0312e82.dxil",
+    "crates/larp-gpu/src/pipeline/lighting_variants/39f0e9aeb156a61c.dxil",
+    "crates/larp-gpu/src/pipeline/lighting_variants/71883e40620a567a.dxil",
+    "crates/larp-gpu/src/pipeline/lighting_variants/922e1d0ee1e19a85.dxil",
+    "crates/larp-gpu/src/pipeline/lighting_variants/940c2635dc1312f4.dxil",
+    "shaders/replace/ (replacement inputs, README retained)"
+  ]
+}

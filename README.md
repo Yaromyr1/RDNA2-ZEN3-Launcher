@@ -4,6 +4,8 @@ MAIN GOAL OF THIS BUILD : Best possible performance and quality on RDNA2,  ZEN3 
 
 YAO is a Windows launcher for Grand Theft Auto VI with guided setup, Radeon graphics profiles, bundled runtimes, and automatic launcher updates. The larp build was used for development.
 
+The [source snapshot and build instructions](source/README.md) cover launcher 1.2.6 and its Squeezer Stress runtime. See the source notes for the build inputs still missing from the repository.
+
 ## Runtimes in YAO 1.2.5
 
 The launcher selects the runtime based on your GPU, Runtime setting, and frame mode.
