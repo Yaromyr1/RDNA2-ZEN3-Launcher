@@ -4,7 +4,6 @@
   "runtime_name": "Runtime99 Squeezer Stress",
   "squeezer_runtime_sha256": "863f25e01f68f2ab6744b671e35d1618abdf83ad62c80669e69294f351c71beb",
   "runtime_base": "Squeezer Raw2",
-  "source_snapshot_scope": "launcher and Squeezer runtime source, excluding the documented embedded inputs",
   "runtime_excluded_inputs": [
     "crates/larp-formats/src/bcpack-tables.bin",
     "crates/larp-gpu/src/phone-duckduckgo-logo.rgba",
