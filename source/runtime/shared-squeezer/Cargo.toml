@@ -1,0 +1,11 @@
+[package]
+name = "yao-squeezer"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+tracing = "0.1"
+
+[workspace]

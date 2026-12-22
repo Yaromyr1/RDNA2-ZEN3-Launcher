@@ -1,25 +1,37 @@
-# Build YAO launcher 1.2.6
+# Build YAO Launcher 1.2.7
 
-Launcher 1.2.6 is paired with Runtime99 Squeezer Stress. [Build identities](build.json) records the executable hashes.
+The launcher, Runtime99 Squeezer, PolarisDawn1, and menu source are laid out
+for local development. Both Rust runtimes refer to the same
+`runtime/shared-squeezer` crate. Their Cargo locks pin the two dependency graphs.
 
-- [Launcher](launcher/) contains the guided UI, settings, GPU profiles, launch routing, and updater. [Setup scripts](setup/) contain the Windows launch and configuration entry points.
-- [Runtime](runtime/) contains the Rust compatibility and rendering code. The Squeezer controller is in [squeeze.rs](runtime/crates/larp-gpu/src/squeeze.rs), and the CPU submission change is in [list/thin.rs](runtime/crates/larp-gpu/src/list/thin.rs).
-- The runtime preserves [upstream credits](runtime/README.md#credits-contributors--license), the [GPL text](runtime/LICENSE), and component notices. The [launcher package license](LICENSE) is included as shipped.
+## Launcher
 
-## Build the launcher
+Use Python 3.14 x64 on Windows. From `launcher`, install the dependencies
+listed in `requirements-launcher.txt` and run
+`python -m PyInstaller --noconfirm hybrid.spec`. The packaged app is in `dist`.
 
-On Windows x64 with Python 3.14, open a terminal in `source` and run the following commands. The installer and runtime payloads are separate from the launcher executable.
+## Runtimes and menu
 
-```powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-launcher.txt
-.\.venv\Scripts\python.exe -m PyInstaller --noconfirm hybrid.spec
-```
+Use the toolchains and dependencies pinned in the source, Visual Studio
+2022 Build Tools, and Windows SDK 10.0.26100.0. From `runtime/rdna2` run
+`cargo build --release --locked -p larp --bin larp`. From
+`runtime/polaris` run
+`cargo build --release --locked --target x86_64-pc-windows-msvc -p victory --bin victory`.
+Run `cargo test --locked --manifest-path runtime/shared-squeezer/Cargo.toml` from
+the archive root to exercise the switching, distance, and population policy.
 
-The launcher executable is produced in `dist`. To verify an existing matching installation without starting gameplay, run it with `--root` pointing at that directory and `--check-only`.
+The Rust builds can require separately sourced binary inputs. Private shader
+replacement inputs and their digests are also listed in `build-inputs.json`. Supply the version-matched inputs in
+their listed locations to build the runtime. Existing replacement shader
+sidecars are carried by the full installer. Use the paired runtime
+binaries and update the launcher pins if rebuilding your own package.
 
-## Runtime build inputs
+The menu CMake project uses the ScriptHook VI SDK and trainer API.
+Set `SHVI_SOURCE` to a compatible ScriptHook VI tree at
+`57b1946d1a72ef055766ac76f2145151ee53feb6`. Build `yao-menu` in Release
+using Visual Studio 2022 x64. The launcher installs its output as `trainer.asi`.
 
-The runtime uses the checked-in Rust toolchain, Visual Studio C++ build tools and a Windows SDK with DXC. With the version-matched embedded inputs present, the release build entry point is `cargo build --release --locked -p larp` from `runtime` in an x64 developer terminal.
-
-The runtime build requires additional files. [Build identities](build.json) lists their paths.
+The setup recipe uses Inno Setup 6. Set `AppStage` to the prepared payload
+and `InstallerOutput` to the desired output folder. The existing full
+installation supplies commercial redistributables and the established
+compatibility files. Runtime artwork and upstream licenses retain their original notices.
